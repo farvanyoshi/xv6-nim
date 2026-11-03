@@ -6,22 +6,24 @@ description   = "A re-implementation of xv6 in Nim"
 license       = "MIT"
 srcDir        = "src"
 bin           = @["xv6_nim"]
-
+namedBin      = {"xv6_nim": "build/kernel.elf"}.toTable
 
 # Dependencies
 
 requires "nim >= 2.4.0"
 
+# Tasks
 
-# Custom Tasks
-task check, "Check Nim modules":
-  exec "nim check --path:kernel/nim kernel/nim/string.nim"
+const qemuCmd = "qemu-system-riscv64 -machine virt -bios none " &
+                "-kernel build/kernel.elf -m 128M -smp 1 -nographic"
 
-task kernel, "Build the xv6 kernel":
-  exec "make kernel"
+task qemu, "Build the kernel and run it in QEMU (exit: Ctrl-A then X)":
+  exec "nimble build"
+  exec qemuCmd
 
-task qemu, "Run xv6 in QEMU":
-  exec "make qemu"
+task debug, "Build, then run QEMU paused, waiting for a debugger on :1234":
+  exec "nimble build"
+  exec qemuCmd & " -S -gdb tcp::1234"
 
-task test, "Run project tests":
-  exec "make test"
+task lldb, "Attach lldb to the QEMU started by `nimble debug` (run in a 2nd terminal)":
+  exec "lldb build/kernel.elf -o 'gdb-remote localhost:1234'"
