@@ -1,0 +1,14 @@
+const NPROC*        = 64                # maximum number of processes
+const NCPU*         = 8                 # maximum number of CPUs
+const NOFILE*       = 16                # open files per process
+const NFILE         = 100               # open files per system
+const NINODE        = 50                # maximum number of active i-nodes
+const NDEV          = 10                # maximum major device number
+const ROOTDEV       = 1                 # device number of file system root disk
+const MAXARG        = 32                # max exec arguments
+const MAXOPBLOCKS   = 10                # max # of blocks any FS op writes
+const LOGBLOCKS     = (MAXOPBLOCKS * 3) # max data blocks in on-disk log
+const NBUF          = (MAXOPBLOCKS * 3) # size of disk block cache
+const FSSIZE        = 2000              # size of file system in blocks
+const MAXPATH       = 128               # maximum file path name
+const USERSTACK     = 1                 # user stack pages
